@@ -97,7 +97,7 @@
             $('#ce').val( $('#re').valAsFloat() / 10 )
             ParEmit=1/( 1/($('#re').valAsFloat()*$('#hfe').valAsFloat()) + 1/($('#ce').valAsFloat()*$('#hfe').valAsFloat()) )
             SerBase=(0.025/$('#ib').valAsFloat()) + ParEmit
-            $('#zin1').val( 1 / ( 1/$('#rb').valAsFloat() + 1/$('#rc').valAsFloat() + 1/SerBase ) )
+            $('#zin').val( 1 / ( 1/$('#rb').valAsFloat() + 1/$('#rc').valAsFloat() + 1/SerBase ) )
             $('#av').val( $('#rc').valAsFloat() / $('#ce').valAsFloat() )
             $('#zout').val( $('#rc').valAsFloat() )
         });
