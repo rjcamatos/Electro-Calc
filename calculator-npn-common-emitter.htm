@@ -95,9 +95,7 @@
             $('#re').val( $('#ve').valAsFloat() / $('#ie').valAsFloat() )
             $('#rb').val( ($('#vcc').valAsFloat() - $('#vb').valAsFloat()) / $('#ib').valAsFloat() )
             $('#ce').val( $('#re').valAsFloat() / 10 )
-            ParEmit=1/( 1/($('#re').valAsFloat()*$('#hfe').valAsFloat()) + 1/($('#ce').valAsFloat()*$('#hfe').valAsFloat()) )
-            SerBase=(0.025/$('#ib').valAsFloat()) + ParEmit
-            $('#zin').val( 1 / ( 1/$('#rb').valAsFloat() + 1/$('#rc').valAsFloat() + 1/SerBase ) )
+            $('#zin').val( 1 / ( 1/$('#rb').valAsFloat() + 1/$('#rc').valAsFloat() + 1/(0.025/$('#ib').valAsFloat() + 1/( 1/($('#re').valAsFloat()*$('#hfe').valAsFloat()) + 1/($('#ce').valAsFloat()*$('#hfe').valAsFloat()) )) ) )
             $('#av').val( $('#rc').valAsFloat() / $('#ce').valAsFloat() )
             $('#zout').val( $('#rc').valAsFloat() )
         });
