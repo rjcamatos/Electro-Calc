@@ -103,7 +103,9 @@
             $('#rb1').val( ($('#vcc').valAsFloat() - $('#vb').valAsFloat()) / $('#ib_r1').valAsFloat() )
             $('#rb2').val( $('#vb').valAsFloat() / $('#ib_r2').valAsFloat() )
             $('#ce').val( $('#re').valAsFloat() / 10 )
-            $('#zin').val( 1/(1/$('#rb1').valAsFloat() + 1/$('#rb2').valAsFloat() + 1/((0.025/$('#ie').valAsFloat())* $('#hfe').valAsFloat()) ) )
+            ParEmit=1/( 1/($('#re').valAsFloat()*$('#hfe').valAsFloat()) + 1/($('#ce').valAsFloat()*$('#hfe').valAsFloat()) )
+            SerBase=(0.025/$('#ib').valAsFloat()) + ParEmit
+            $('#zin').val( 1/( 1/$('#rb1').valAsFloat() + 1/$('#rb2').valAsFloat() + 1/SerBase ) )
             $('#av').val( $('#rc').valAsFloat() / $('#ce').valAsFloat() )
             $('#zout').val( $('#rc').valAsFloat() )
 
