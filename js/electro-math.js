@@ -82,8 +82,18 @@ class __ElectroMath___FilterRLC {
         if( value ) this._r = value; else return this._c;
     }
 
+    /*
     Q = function(value) {
         if( value ) this._q = value; else return this._q;
+    }
+    */
+
+    QSerie = function(value) {
+        if( value ) this._qserie = value; else return this._q;
+    }
+
+    QParallel = function(value) {
+        if( value ) this._qparallel = value; else return this._q;
     }
 
     BW = function(value) {
@@ -99,7 +109,9 @@ class __ElectroMath___FilterRLC {
         if( this._l && this._c ) ret = this._fo = 1 / ( 2 * Math.PI * Math.sqrt( this._l * this._c) );
         if( this._fo && this._l ) ret = this._c = Math.pow(1/(2*Math.PI*this._fo*Math.sqrt(this._l)),2);
         if( this._fo && this._c ) ret = this._l = Math.pow(1/(2*Math.PI*this._fo*Math.sqrt(this._c)),2);
-        if( this._l && this._c && this._r ) ret = this._q = this._r * Math.sqrt(this._l / this._c);
+        if( this._l && this._c && this._r ) ret = this._q = Math.sqrt(this._l / this._c) / this._r;
+        if( this._l && this._c && this._r ) ret = this._qserie = Math.sqrt(this._l / this._c) / this._r;
+        if( this._l && this._c && this._r ) ret = this._qparallel = Math.sqrt(this._l / this._c) / this._r;
         if( this._fo && this._q ) {
             ret = this._bw = this._fo / this._q        
         } 
@@ -111,6 +123,9 @@ class __ElectroMath___FilterRLC {
         this._c = 0;
         this._r = 0;
         this._q = 0;
+        this._q = 0;
+        this._qserie = 0;
+        this._qparallel = 0;
         this._bw = 0;
         this._fo = 0;
     }

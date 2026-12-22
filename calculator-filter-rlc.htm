@@ -135,7 +135,7 @@
                 x.filterRLC.R($('#resistance').valAsFloat())
 
                 x.filterRLC.compute()
-                $('#q_factor').val(toExp(x.filterRLC.Q()))
+                $('#q_factor').val(toExp(x.filterRLC.QSerie()))
 
                 $('#bandwidth').val( toExp( x.filterRLC.BW()) )
             }
