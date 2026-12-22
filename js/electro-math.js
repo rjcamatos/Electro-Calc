@@ -89,11 +89,11 @@ class __ElectroMath___FilterRLC {
     */
 
     QSerie = function(value) {
-        if( value ) this._qserie = value; else return this._q;
+        if( value ) this._qserie = value; else return this._qserie;
     }
 
     QParallel = function(value) {
-        if( value ) this._qparallel = value; else return this._q;
+        if( value ) this._qparallel = value; else return this._qparallel;
     }
 
     BW = function(value) {
