@@ -111,7 +111,7 @@ class __ElectroMath___FilterRLC {
         if( this._fo && this._c ) ret = this._l = Math.pow(1/(2*Math.PI*this._fo*Math.sqrt(this._c)),2);
         if( this._l && this._c && this._r ) ret = this._q = Math.sqrt(this._l / this._c) / this._r;
         if( this._l && this._c && this._r ) ret = this._qserie = Math.sqrt(this._l / this._c) / this._r;
-        if( this._l && this._c && this._r ) ret = this._qparallel = Math.sqrt(this._l / this._c) / this._r;
+        if( this._l && this._c && this._r ) ret = this._qparallel = Math.sqrt(this._c / this._l) * this._r;
         if( this._fo && this._q ) {
             ret = this._bw = this._fo / this._q        
         } 
