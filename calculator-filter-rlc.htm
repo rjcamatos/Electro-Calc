@@ -69,7 +69,8 @@
         <tr><td>R</td><td>Resistance in ohms</td></tr>
         <tr><td>Q Serie</td><td>Quality factor serie circuit</td></tr>
         <tr><td>Q Parallel</td><td>Quality factor parallel circuit</td></tr>
-        <tr><td>BW 3dB</td><td>Bandwidth 3dB in hertz</td></tr>
+        <tr><td>BW Serie 3dB</td><td>Bandwidth 3dB in hertz on serie circuit</td></tr>
+        <tr><td>BW Parallel 3dB</td><td>Bandwidth 3dB in hertz on parallel circuit</td></tr>
     </table>
     <br>
     
@@ -79,8 +80,9 @@
         <tr><td>L</td><td><input id="inductance" type="number" min="0" value=""><label for="inductance">H</label></td></tr>
         <tr><td>R</td><td><input id="resistance" type="number" min="0" value="1"><label for="resistance">Ohm</label></td></tr>
         <tr><td>Q Serie</td><td><input id="qserie_factor" type="number" disabled value=""><label for="qserie_factor">Quality</label></td></tr>
+        <tr><td>BW Serie 3dB</td><td><input id="bandwidth_serie" type="number" disabled value=""><label for="bandwidth_serie">Hz</label></td></tr>
         <tr><td>Q Parallel</td><td><input id="qparallel_factor" type="number" disabled value=""><label for="qparallel_factor">Quality</label></td></tr>
-        <tr><td>BW 3dB</td><td><input id="bandwidth" type="number" disabled value=""><label for="bandwidth">Hz</label></td></tr>
+        <tr><td>BW Parallel 3dB</td><td><input id="bandwidth_parallel" type="number" disabled value=""><label for="bandwidth_parallel">Hz</label></td></tr>
         <tr><td colspan="2"><input id="calculate" type="submit" value="calculate"></td></tr>
     </table>
     
@@ -139,7 +141,8 @@
                 x.filterRLC.compute()
                 $('#qserie_factor').val(toExp(x.filterRLC.QSerie()))
                 $('#qparallel_factor').val(toExp(x.filterRLC.QParallel()))
-                $('#bandwidth').val( toExp( x.filterRLC.BW()) )
+                $('#bandwidth_serie').val( toExp( x.filterRLC.BWSerie()) )
+                $('#bandwidth_parallel').val( toExp( x.filterRLC.BWParallel()) )
             }
         
 

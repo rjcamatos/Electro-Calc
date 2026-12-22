@@ -82,11 +82,7 @@ class __ElectroMath___FilterRLC {
         if( value ) this._r = value; else return this._c;
     }
 
-    /*
-    Q = function(value) {
-        if( value ) this._q = value; else return this._q;
-    }
-    */
+    /**NOTE: REMOVED BW AND Q AND ADDED QSERIE AND QPARALLEL */
 
     QSerie = function(value) {
         if( value ) this._qserie = value; else return this._qserie;
@@ -96,8 +92,12 @@ class __ElectroMath___FilterRLC {
         if( value ) this._qparallel = value; else return this._qparallel;
     }
 
-    BW = function(value) {
-        if( value ) this._bw = value; else return this._bw;
+    BWSerie = function(value) {
+        if( value ) this._bwserie = value; else return this._bwserie;
+    }
+
+    BWParallel = function(value) {
+        if( value ) this._bwparallel = value; else return this._bwparallel;
     }
 
     fo = function(value) {
@@ -113,7 +113,8 @@ class __ElectroMath___FilterRLC {
         if( this._l && this._c && this._r ) ret = this._qserie = Math.sqrt(this._l / this._c) / this._r;
         if( this._l && this._c && this._r ) ret = this._qparallel = Math.sqrt(this._c / this._l) * this._r;
         if( this._fo && this._q ) {
-            ret = this._bw = this._fo / this._q        
+            ret = this._bwserie = this._fo / this._qserie;
+            ret = this._bwparallel = this._fo / this._qparallel;        
         } 
         return ret;
     }
@@ -126,7 +127,8 @@ class __ElectroMath___FilterRLC {
         this._q = 0;
         this._qserie = 0;
         this._qparallel = 0;
-        this._bw = 0;
+        this._bwserie = 0;
+        this._bwparallel = 0;
         this._fo = 0;
     }
 }
