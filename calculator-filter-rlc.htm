@@ -77,7 +77,8 @@
         <tr><td>C</td><td><input id="capacitance" type="number" min="0" value="100e-12"><label for="capacitance">F</label></td></tr>
         <tr><td>L</td><td><input id="inductance" type="number" min="0" value=""><label for="inductance">H</label></td></tr>
         <tr><td>R</td><td><input id="resistance" type="number" min="0" value="1"><label for="resistance">Ohm</label></td></tr>
-        <tr><td>Q</td><td><input id="q_factor" type="number" disabled value=""><label for="q_factor">Quality</label></td></tr>
+        <tr><td>Q Serie</td><td><input id="qserie_factor" type="number" disabled value=""><label for="qserie_factor">Quality</label></td></tr>
+        <tr><td>Q Parallel</td><td><input id="qparallel_factor" type="number" disabled value=""><label for="qparallel_factor">Quality</label></td></tr>
         <tr><td>BW 6dB</td><td><input id="bandwidth" type="number" disabled value=""><label for="bandwidth">Hz</label></td></tr>
         <tr><td colspan="2"><input id="calculate" type="submit" value="calculate"></td></tr>
     </table>
@@ -135,8 +136,8 @@
                 x.filterRLC.R($('#resistance').valAsFloat())
 
                 x.filterRLC.compute()
-                $('#q_factor').val(toExp(x.filterRLC.QSerie()))
-
+                $('#qserie_factor').val(toExp(x.filterRLC.QSerie()))
+                $('#qparallel_factor').val(toExp(x.filterRLC.QParallel()))
                 $('#bandwidth').val( toExp( x.filterRLC.BW()) )
             }
         
